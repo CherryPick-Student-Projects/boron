@@ -5,6 +5,7 @@ JSON file.
 
 
 import copy, json
+from colors import RESET, colored_input, get_depth_color
 
 
 
@@ -40,6 +41,7 @@ def populator(schema: dict, filePath: str):
 
     value = copy.deepcopy(schema)
     global indent
+    depth = (indent - 4) // 4
     arg = f'{" " * indent}'
 
 
@@ -48,14 +50,14 @@ def populator(schema: dict, filePath: str):
 
         if type(schema[key]) == dict:
             indent += 4
-            print(arg)
+            print(f"{get_depth_color(depth)}{arg}{RESET}")
             value[key] = populator(schema[key], filePath)       # Recurse if the value of the key is a dictionary
             indent -= 4
         elif type(schema[key]) == list:
             itemList = []
 
             while True:     # Looped input taking if the value of the key is list type
-                item = input(arg)
+                item = colored_input(arg, depth)
 
                 if item.lower() != "__end__":
                     if stringType(item.strip()) == int:
@@ -73,7 +75,7 @@ def populator(schema: dict, filePath: str):
 
             value[key] = itemList
         else:   # Input taking for scalar value
-            item = input(arg)
+            item = colored_input(arg, depth)
 
             if item.lower() != "end":
                 if stringType(item.strip()) == int:
@@ -103,7 +105,7 @@ def create(schema: dict, filePath:str):
 
 
     while True:
-        entry_id = input(f"{arg}ID: ")
+        entry_id = colored_input(f"{arg}ID: ", 0)
 
         if entry_id in list(data.keys()):
             print(f"Instance with ID {entry_id} already exists")

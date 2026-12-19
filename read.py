@@ -8,6 +8,7 @@ NOTE: v1 doesn't support data query
 
 
 import json  # Import the built-in JSON module for reading and parsing JSON files
+from colors import INPUT_COLOR, RESET, get_depth_color
 
 
 def loadJson(filePath):
@@ -171,12 +172,13 @@ def read(queryString, jsonSchema, jsonFilePath):
 
         for key, value in data.items():
             indent_str = " " * level
+            color = get_depth_color((level - 8) // 4)
 
             if isinstance(value, dict):
-                print(f"{indent_str}{prefix}{key}:")
+                print(f"{color}{indent_str}{prefix}{key}:{RESET}")
                 print_nested(value, prefix="", level=level + 4)
             else:
-                print(f"{indent_str}{prefix}{key}: {value}")
+                print(f"{color}{indent_str}{prefix}{key}: {INPUT_COLOR}{value}{RESET}")
 
     Dict = dictMaker(queryString, jsonSchema, jsonFilePath)
 

@@ -6,6 +6,7 @@
 import os, json
 import schema
 import create, read, update, delete
+from colors import colored_input
 
 
 filePath: str = ""
@@ -36,7 +37,7 @@ def boot_loader(input_path: str, cache_file: str = "cache.json") -> dict | None:
     if not os.path.isfile(normalized):
         if os.path.isdir(os.path.dirname(normalized)) and os.path.splitext(normalized)[1] == ".json":
             print("\nFile does not exist")
-            newFile = input("Create a new file in the same name and loaction? [RANDOM VALUES WILL BE CONSIDERED AS n] (y/n): ")
+            newFile = colored_input("Create a new file in the same name and loaction? [RANDOM VALUES WILL BE CONSIDERED AS n] (y/n): ")
 
             if newFile.lower() == "y":
                 with open(normalized, "w") as file:
@@ -46,7 +47,7 @@ def boot_loader(input_path: str, cache_file: str = "cache.json") -> dict | None:
                 return None
         else:
             print("Invalid path to file or entered file path is not of JSON type\n")
-            input("Press ENTER to continue...")
+            colored_input("Press ENTER to continue...")
             os.system("cls" if os.name == "nt" else "clear")
 
             return None
@@ -96,7 +97,7 @@ def boot_loader(input_path: str, cache_file: str = "cache.json") -> dict | None:
     while True:
         print("\nPlease define the schema:")
         new_schema = schema.schemadef()
-        save = input("Do you want to save the schema? (y/n): ").strip().lower()
+        save = colored_input("Do you want to save the schema? (y/n): ").strip().lower()
         if save == "n":
             print("Schema discarded. Please define again.")
             continue
@@ -119,7 +120,7 @@ def boot_loader(input_path: str, cache_file: str = "cache.json") -> dict | None:
 os.system("cls" if os.name == "nt" else "clear")
 
 while True:
-    path = input("File path: ")
+    path = colored_input("File path: ")
     jsonSchema = boot_loader(path)
 
     if not jsonSchema:
@@ -128,7 +129,7 @@ while True:
 
     if jsonSchema and filePath:
         while True:
-            inp = input(">>> ")
+            inp = colored_input(">>> ")
 
             identifier = inp.strip().split()
 
