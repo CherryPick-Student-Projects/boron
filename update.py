@@ -3,6 +3,7 @@ This module conains function for updating values of an instance
 """
 
 import json, copy
+from colors import RESET, colored_input, get_depth_color
 
 
 
@@ -25,6 +26,7 @@ indent = 4
 
 def inputTaker(Dict: dict):
     global indent
+    depth = (indent - 4) // 4
 
     for i in Dict:
         arg = f'{" " * indent}{i}'
@@ -33,7 +35,7 @@ def inputTaker(Dict: dict):
             newList = []
 
             while True:
-                item = input(f"{arg} : {Dict[i]} → ")
+                item = colored_input(f"{arg} : {Dict[i]} → ", depth)
 
                 if item != "__end__":
                     item = item.strip()
@@ -53,11 +55,11 @@ def inputTaker(Dict: dict):
                 Dict[i] = newList
         elif type(Dict[i]) == dict:
             indent += 4
-            print(arg)
+            print(f"{get_depth_color(depth)}{arg}{RESET}")
             Dict[i] = inputTaker(Dict[i])
             indent -= 4
         else:
-            item = input(f"{arg} : {Dict[i]} → ")
+            item = colored_input(f"{arg} : {Dict[i]} → ", depth)
 
             if item != "__end__":
                 item = item.strip()

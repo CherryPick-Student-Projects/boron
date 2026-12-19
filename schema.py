@@ -14,6 +14,7 @@ the JSON and "schema" stores the schema definition of the "JSON".
 
 
 import json, os
+from colors import colored_input
 
 
 
@@ -60,13 +61,14 @@ def schemadef():
 	"""
 
 	global indent
+	depth = (indent - 4) // 4
 
 	schemaDefinition = {}
 	arg = f'{" " * indent}'
 
 	while True:
 		while True:
-			key = input(arg)
+			key = colored_input(arg, depth)
 			key = key.strip()
 			foundWrongChar = False
 
@@ -99,7 +101,7 @@ def schemadef():
 					schemaDefinition[baseKey] = None
 			else:
 				if key.endswith("{}"):
-					confirm = input(f"{arg}Are you sure you want to remove {baseKey}? (y/n): ")
+					confirm = colored_input(f"{arg}Are you sure you want to remove {baseKey}? (y/n): ", depth)
 
 					if confirm.lower() != "y":
 						pass
